@@ -1,0 +1,62 @@
+server:
+  port: ${PORT:8080}
+  shutdown: graceful
+  compression:
+    enabled: true
+    mime-types: application/json
+    min-response-size: 2KB
+
+spring:
+  application:
+    name: spring-xray
+  threads:
+    virtual:
+      enabled: true   # Java 21 virtual threads for request handling
+  # The database is optional, so Spring must not try to build a DataSource on its own.
+  autoconfigure:
+    exclude: org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+
+xray:
+  github:
+    api-base: https://api.github.com
+    codeload-base: https://codeload.github.com
+    token: ${GITHUB_TOKEN:}          # optional; raises GitHub API limit from 60 to 5000 req/hr
+    connect-timeout: 10s
+    download-timeout: 60s
+  limits:
+    max-zip-bytes: 52428800          # 50 MB download cap
+    max-java-files: 3000
+    max-file-bytes: 512000           # skip single .java files bigger than 500 KB
+  rate:
+    window: 15m
+    analyses-per-window: ${RATE_ANALYSES:10}   # fresh analyses per IP; cached results don't count
+    explains-per-window: ${RATE_EXPLAINS:20}
+    max-concurrent-analyses: ${MAX_CONCURRENT:2} # protects a 512 MB instance
+    trust-forwarded-for: ${TRUST_FORWARDED_FOR:true}  # true behind Render's proxy
+  gemini:
+    api-key: ${GEMINI_API_KEY:}      # optional; without it the AI explain button says it's off
+    model: ${GEMINI_MODEL:gemini-3.5-flash-lite}
+    base-url: https://generativelanguage.googleapis.com/v1beta
+    timeout: 30s
+  cache:
+    memory-mb: ${CACHE_MEMORY_MB:64}
+    memory-ttl: 6h
+    database-url: ${DATABASE_URL:}   # postgres://user:pass@host/db?sslmode=require (Neon), optional
+    keep-days: 30
+  cors:
+    allowed-origins: ${ALLOWED_ORIGINS:http://localhost:5173}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  health:
+    db:
+      enabled: false   # a cache outage must not fail Render's health check
+
+logging:
+  level:
+    com.zaxxer.hikari: WARN

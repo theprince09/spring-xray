@@ -1,0 +1,20 @@
+# Render Blueprint: New > Blueprint, pick this repo. Secrets marked sync: false are asked for once.
+services:
+  - type: web
+    runtime: docker
+    name: spring-xray-api
+    rootDir: backend            # Dockerfile and build context are relative to this
+    plan: free                  # 0.1 CPU, 512 MB, sleeps after 15 idle minutes
+    region: singapore
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: ALLOWED_ORIGINS    # your Netlify URL, e.g. https://spring-xray.netlify.app
+        sync: false
+      - key: GITHUB_TOKEN       # fine-grained token with no permissions: raises GitHub's limit to 5,000/hour
+        sync: false
+      - key: GEMINI_API_KEY     # optional: turns on "Explain this code with AI"
+        sync: false
+      - key: DATABASE_URL       # optional: Neon connection string, keeps the cache across restarts
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite

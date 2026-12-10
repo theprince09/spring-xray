@@ -1,0 +1,357 @@
+{
+  "note": "Real repos Spring X-Ray is tested on. baseline = results on 2026-12-10 (shallow clone of the default branch); checks = facts that must stay true. Run scripts/check_real_repos.py against a running backend.",
+  "repos": [
+    {
+      "repo": "elunez/eladmin",
+      "files": 308,
+      "baseline": {
+        "endpoints": 142,
+        "entities": 21,
+        "grade": "F",
+        "score": 30,
+        "apps": 0,
+        "secrets": 7
+      },
+      "checks": {
+        "endpoints": [
+          130,
+          160
+        ],
+        "route_access": {
+          "POST /auth/login": "PUBLIC",
+          "GET /auth/code": "PUBLIC"
+        },
+        "no_secret_in_java": true,
+        "no_env_finding_for": "eladmin-web/"
+      }
+    },
+    {
+      "repo": "spring-guides/gs-rest-service",
+      "files": 4,
+      "baseline": {
+        "endpoints": 1,
+        "entities": 0,
+        "grade": "A",
+        "score": 97,
+        "apps": 2,
+        "secrets": 0
+      },
+      "checks": {}
+    },
+    {
+      "repo": "halo-dev/halo",
+      "files": 1022,
+      "baseline": {
+        "endpoints": 0,
+        "entities": 1,
+        "grade": "F",
+        "score": 41,
+        "apps": 0,
+        "secrets": 4
+      },
+      "checks": {
+        "functional_routes_min": 100,
+        "no_secret_in_java": true
+      }
+    },
+    {
+      "repo": "jhipster/jhipster-sample-app",
+      "files": 86,
+      "baseline": {
+        "endpoints": 37,
+        "entities": 5,
+        "grade": "F",
+        "score": 53,
+        "apps": 0,
+        "secrets": 2
+      },
+      "checks": {}
+    },
+    {
+      "repo": "linlinjava/litemall",
+      "files": 304,
+      "baseline": {
+        "endpoints": 219,
+        "entities": 0,
+        "grade": "F",
+        "score": 46,
+        "apps": 4,
+        "secrets": 17
+      },
+      "checks": {
+        "endpoints": [
+          200,
+          240
+        ],
+        "route_access": {
+          "POST /admin/auth/login": "PUBLIC"
+        },
+        "min_kind": {
+          "REPOSITORY": 30
+        },
+        "auth_contains": "Apache Shiro"
+      }
+    },
+    {
+      "repo": "macrozheng/mall",
+      "files": 519,
+      "baseline": {
+        "endpoints": 246,
+        "entities": 4,
+        "grade": "F",
+        "score": 8,
+        "apps": 4,
+        "secrets": 23
+      },
+      "checks": {
+        "endpoints": [
+          220,
+          280
+        ],
+        "apps": 4,
+        "min_kind": {
+          "REPOSITORY": 80
+        },
+        "route_module_access": {
+          "mall-admin": "CUSTOM",
+          "mall-search": "OPEN",
+          "mall-demo": "PUBLIC"
+        }
+      }
+    },
+    {
+      "repo": "sqshq/piggymetrics",
+      "files": 72,
+      "baseline": {
+        "endpoints": 11,
+        "entities": 5,
+        "grade": "F",
+        "score": 35,
+        "apps": 9,
+        "secrets": 1
+      },
+      "checks": {
+        "apps": 9,
+        "route_access": {
+          "POST /": "PUBLIC"
+        }
+      }
+    },
+    {
+      "repo": "shopizer-ecommerce/shopizer",
+      "files": 1167,
+      "baseline": {
+        "endpoints": 324,
+        "entities": 81,
+        "grade": "F",
+        "score": 6,
+        "apps": 0,
+        "secrets": 1
+      },
+      "checks": {
+        "endpoints": [
+          300,
+          360
+        ],
+        "max_smell": {
+          "ENTITY_EXPOSED": 10
+        },
+        "no_route_method": "ANY /"
+      }
+    },
+    {
+      "repo": "ali-bouali/spring-boot-3-jwt-security",
+      "files": 31,
+      "baseline": {
+        "endpoints": 15,
+        "entities": 3,
+        "grade": "C",
+        "score": 72,
+        "apps": 0,
+        "secrets": 2
+      },
+      "checks": {
+        "endpoints": [
+          12,
+          20
+        ],
+        "route_access": {
+          "POST /api/v1/auth/authenticate": "PUBLIC"
+        }
+      }
+    },
+    {
+      "repo": "codecentric/spring-boot-admin",
+      "files": 250,
+      "baseline": {
+        "endpoints": 49,
+        "entities": 0,
+        "grade": "F",
+        "score": 46,
+        "apps": 8,
+        "secrets": 20
+      },
+      "checks": {
+        "endpoints": [
+          30,
+          80
+        ],
+        "access_only": [
+          "CUSTOM"
+        ],
+        "apps": 8
+      }
+    },
+    {
+      "repo": "ityouknow/spring-boot-examples",
+      "files": 432,
+      "baseline": {
+        "endpoints": 199,
+        "entities": 45,
+        "grade": "F",
+        "score": 0,
+        "apps": 82,
+        "secrets": 36
+      },
+      "checks": {}
+    },
+    {
+      "repo": "gothinkster/spring-boot-realworld-example-app",
+      "files": 93,
+      "baseline": {
+        "endpoints": 19,
+        "entities": 0,
+        "grade": "B",
+        "score": 89,
+        "apps": 0,
+        "secrets": 1
+      },
+      "checks": {
+        "endpoints": [
+          15,
+          25
+        ],
+        "min_kind": {
+          "REPOSITORY": 10
+        }
+      }
+    },
+    {
+      "repo": "bezkoder/spring-boot-spring-security-jwt-authentication",
+      "files": 18,
+      "baseline": {
+        "endpoints": 6,
+        "entities": 2,
+        "grade": "D",
+        "score": 64,
+        "apps": 0,
+        "secrets": 2
+      },
+      "checks": {
+        "endpoints": [
+          5,
+          10
+        ],
+        "route_access": {
+          "POST /api/auth/signin": "PUBLIC"
+        }
+      }
+    },
+    {
+      "repo": "hmcts/spring-boot-template",
+      "files": 7,
+      "baseline": {
+        "endpoints": 1,
+        "entities": 0,
+        "grade": "A",
+        "score": 96,
+        "apps": 0,
+        "secrets": 0
+      },
+      "checks": {}
+    },
+    {
+      "repo": "spring-projects/spring-data-examples",
+      "files": null,
+      "baseline": {
+        "status": 413
+      },
+      "checks": {
+        "status": 413
+      }
+    },
+    {
+      "repo": "spring-petclinic/spring-petclinic-microservices",
+      "files": 53,
+      "baseline": {
+        "endpoints": 16,
+        "entities": 6,
+        "grade": "D",
+        "score": 68,
+        "apps": 8,
+        "secrets": 1
+      },
+      "checks": {}
+    },
+    {
+      "repo": "spring-petclinic/spring-petclinic-rest",
+      "files": 88,
+      "baseline": {
+        "endpoints": 1,
+        "entities": 8,
+        "grade": "F",
+        "score": 51,
+        "apps": 0,
+        "secrets": 2
+      },
+      "checks": {
+        "generated_apis_min": 7
+      }
+    },
+    {
+      "repo": "spring-projects/spring-petclinic",
+      "files": 30,
+      "baseline": {
+        "endpoints": 17,
+        "entities": 6,
+        "grade": "C",
+        "score": 70,
+        "apps": 0,
+        "secrets": 2
+      },
+      "checks": {
+        "endpoints": [
+          15,
+          25
+        ],
+        "access_only": [
+          "OPEN"
+        ],
+        "overview_store": "H2"
+      }
+    },
+    {
+      "repo": "callicoder/spring-security-react-ant-design-polls-app",
+      "files": 46,
+      "baseline": {
+        "endpoints": 12,
+        "entities": 5,
+        "grade": "F",
+        "score": 58,
+        "apps": 0,
+        "secrets": 2
+      },
+      "checks": {}
+    },
+    {
+      "repo": "spring-guides/tut-spring-boot-kotlin",
+      "files": null,
+      "baseline": {
+        "status": 422
+      },
+      "checks": {
+        "status": 422
+      }
+    }
+  ]
+}

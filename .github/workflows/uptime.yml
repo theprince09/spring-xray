@@ -1,0 +1,28 @@
+name: Uptime
+
+# Every 10 minutes: checks the live site and API, and keeps Render's free instance from falling asleep
+# (one always-on service uses about 744 of the 750 free hours a month). A failed run emails you.
+# Set repository variables (Settings > Secrets and variables > Actions > Variables):
+#   API_URL  = https://<your-service>.onrender.com
+#   SITE_URL = https://<your-site>  (Netlify or your own domain)
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    if: ${{ vars.API_URL != '' }}
+    steps:
+      - name: API answers (waits up to 2 minutes for a cold start)
+        run: |
+          for i in $(seq 1 12); do
+            if curl -sf --max-time 10 "${{ vars.API_URL }}/actuator/health" | grep -q '"UP"'; then echo "API is up"; exit 0; fi
+            echo "not yet ($i)"; sleep 10
+          done
+          echo "::error::API did not answer at ${{ vars.API_URL }}/actuator/health"; exit 1
+      - name: Site answers
+        if: ${{ vars.SITE_URL != '' }}
+        run: curl -sf --max-time 20 "${{ vars.SITE_URL }}/" | grep -q 'Spring X-Ray' || { echo "::error::Site did not answer"; exit 1; }
