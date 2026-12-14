@@ -67,7 +67,7 @@ export function describeError(err) {
     case 'SERVER_UNREACHABLE':
       return {
         title: 'Can’t reach the server',
-        detail: navigator.onLine === false
+        detail: typeof navigator !== 'undefined' && navigator.onLine === false
           ? 'You seem to be offline. Check your connection.'
           : 'The analysis server didn’t answer. It may be restarting.',
         hint: 'The sample app works offline.',
